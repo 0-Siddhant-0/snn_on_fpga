@@ -1,0 +1,11 @@
+===================================
+Configuration Memory information
+===================================
+File Format        MCS
+Interface          SPIX4
+Size               4M
+Start Address      0x00000000
+End Address        0x003FFFFF
+
+Addr1         Addr2         Date                    File(s)
+0x00000000    0x000F4487    Aug 25 03:11:28 2025    /home/sidd/Current/Projects/SNN_proj/Verilog/snn_on_basys.runs/impl_1/master_top.bit
