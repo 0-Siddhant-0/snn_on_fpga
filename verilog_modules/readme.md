@@ -63,3 +63,35 @@ The synaptic parameters (weights, biases, thresholds) are initialized into on-ch
 
 -   **`output_spike_counter.v`**: Contains 10 parallel 8-bit counters that increment each time their corresponding output neuron fires.
 -   **`argmax.v`**: A purely combinatorial module (pipelined over two stages for timing) that implements a Winner-Take-All (WTA) function. It continuously outputs the 4-bit index of the counter with the maximum value. This index is the final predicted digit.
+
+# fpga design implementation report  
+**target board:** basys3 (xc7a35t-1cpg236c)  
+**toolchain:** xilinx vivado  
+
+## timing summary
+- **worst negative slack (wns):** +0.593 ns  
+- **total negative slack (tns):** 0 ns  
+- **number of failing endpoints:** 0  
+- **total endpoints:** 8143  
+
+## resource utilization (post-implementation)
+
+| resource | used  | available | utilization % |
+|----------|-------|-----------|---------------|
+| lut      | 9849  | 20800     | 47.35% |
+| lutram   | 12    | 9600      | 0.13% |
+| ff       | 3140  | 41600     | 7.55% |
+| io       | 17    | 106       | 16.04% |
+| bufg     | 1     | 32        | 3.13% |
+
+
+## Power Analysis
+- **Total On-Chip Power:** 0.108 W  
+- **Breakdown:**  
+  - Static (PL): 0.072 W  
+  - I/O: 0.004 W  
+  - Logic: 0.008 W  
+  - Signals: 0.012 W  
+  - Clocks: 0.012 W  
+- **Junction Temperature:** ~2 °C (low activity design in simulation conditions)  
+- **Thermal Margin:** ~59.5 °C (vs. 60 °C max junction assumption)
